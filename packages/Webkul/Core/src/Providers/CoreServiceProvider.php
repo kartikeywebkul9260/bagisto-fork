@@ -79,12 +79,12 @@ class CoreServiceProvider extends ServiceProvider
     }
 
     /**
-     * Point the application at the disk chosen in Configure -> File Management, before anything
-     * resolves storage, so a store serves from the disk it was told to use.
+     * Point the application at the disk chosen in Configure -> File Management once storage is
+     * first resolved, so a request or command that never uses storage does not read it.
      */
     protected function configureStorage(): void
     {
-        app(StorageConfigurator::class)->configure();
+        $this->callAfterResolving('filesystem', fn () => app(StorageConfigurator::class)->configure());
     }
 
     /**

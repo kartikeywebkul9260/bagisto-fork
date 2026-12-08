@@ -8,6 +8,7 @@ use Webkul\Core\Facades\ElasticSearch;
 use Webkul\Customer\Repositories\CustomerRepository;
 use Webkul\Marketing\Repositories\SearchSynonymRepository;
 use Webkul\Product\Contracts\SearchEngine;
+use Webkul\Product\Services\Search\SearchEngineConfigurator;
 
 class ElasticSearchEngine implements SearchEngine
 {
@@ -156,6 +157,8 @@ class ElasticSearchEngine implements SearchEngine
      */
     public static function formatIndexName(string $channelCode, string $localeCode): string
     {
+        app(SearchEngineConfigurator::class)->configure();
+
         $prefix = config('elasticsearch.index_prefix');
 
         return $prefix.'products_'.strtolower($channelCode).'_'.strtolower($localeCode).'_index';
